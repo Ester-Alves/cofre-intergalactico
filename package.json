@@ -16,6 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.62.1",
     "@testdino/playwright": "^2.10.0",
     "@types/js-yaml": "^4.0.9",
