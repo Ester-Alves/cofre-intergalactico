@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test';
 import { getReceitaSelectors } from '../selectors/CadastroReceitaSelectors';
 import { Actions } from '../utils/Actions';
 import { Logger } from '../utils/Logger';
+import { faker } from '@faker-js/faker';
+import { GerarDados } from '../utils/GerarDados';
 
 /**
  * Representa a tela de cadastro de receitas.
@@ -17,24 +19,16 @@ export class CadastroReceita {
 
   /**
    * Registra uma nova receita com origem, valor, data, tipo e forma de recebimento.
-   * @param origem Nome da receita ou origem do valor
-   * @param valor Valor da receita
-   * @param data Data do recebimento
    * @param tipoCredito Tipo de crédito relacionado
    * @param formaRecebimento Forma de recebimento: à vista ou parcelado
-   * @param quantidadeParcelas Quantidade de parcelas quando o pagamento for parcelado
    */
   async registrarReceita(
-    origem: string,
-    valor: string,
-    data: string,
     tipoCredito: string,
     formaRecebimento: string,
-    quantidadeParcelas?: string
   ) {
-    await this.actions.preencher(this.selectors.campoOrigem, origem);
-    await this.actions.preencher(this.selectors.campoValor, valor);
-    await this.actions.preencher(this.selectors.campoData, data);
+    await this.actions.preencher(this.selectors.campoOrigem, GerarDados.nomeEmpresa());
+    await this.actions.preencher(this.selectors.campoValor, GerarDados.valorComLimite(5));
+    await this.actions.preencher(this.selectors.campoData, GerarDados.dataFutura(7));
 
     await this.actions.click(this.selectors.btnTipoCredito);
     await this.actions.click(this.page.getByText(tipoCredito));
@@ -45,7 +39,7 @@ export class CadastroReceita {
         break;
       case 'recebimento parcelado':
         await this.actions.click(this.selectors.btnRecebimentoParcelado);
-        await this.actions.preencher(this.selectors.campoQuantidadeParcelas, quantidadeParcelas ?? '');
+        await this.actions.preencher(this.selectors.campoQuantidadeParcelas, GerarDados.valorRandomico(1,12));
         break;
       default:
         throw new Error(`Forma de recebimento inválida: ${formaRecebimento}`);
